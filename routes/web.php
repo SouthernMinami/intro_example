@@ -4,11 +4,17 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    $faker = fake();
+    // random chat messages
+    $chatMessages = $faker->sentences(4, 10);
+    return view('welcome', ['chatMessages' => $chatMessages]);
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $faker = fake();
+    return view('dashboard', [
+        'welcomeMessages' => $faker->paragraphs(4),
+    ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
