@@ -1,3 +1,5 @@
+<?php
+
 namespace App\Models;
 
 // Illuminate\Contracts\Auth\MustVerifyEmailを使用する場合はコメントを解除してください
